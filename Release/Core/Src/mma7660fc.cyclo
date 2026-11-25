@@ -1,0 +1,4 @@
+../Core/Src/mma7660fc.c:53:13:mma_write_reg	1
+../Core/Src/mma7660fc.c:46:9:mma_read_reg	1
+../Core/Src/mma7660fc.c:58:19:mma_init	1
+../Core/Src/mma7660fc.c:66:8:mma_get_z	2

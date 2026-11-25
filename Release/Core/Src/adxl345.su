@@ -1,0 +1,14 @@
+../Core/Src/adxl345.c:80:19:adxl_write_reg	32	static
+../Core/Src/adxl345.c:85:19:adxl_read_reg	24	static
+../Core/Src/adxl345.c:90:7:adxl_read_x	32	static
+../Core/Src/adxl345.c:98:7:adxl_read_y	32	static
+../Core/Src/adxl345.c:106:7:adxl_read_z	32	static
+../Core/Src/adxl345.c:114:14:adxl_read_all	64	static
+../Core/Src/adxl345.c:135:9:getFifoEntries	16	static
+../Core/Src/adxl345.c:142:9:isWatermarkOn	16	static
+../Core/Src/adxl345.c:150:9:isAdxlRunning	16	static
+../Core/Src/adxl345.c:159:6:adxlOn	0	static
+../Core/Src/adxl345.c:163:6:adxlOff	0	static
+../Core/Src/adxl345.c:171:6:CollectFifo	16	static
+../Core/Src/adxl345.c:184:6:HAL_I2C_MemRxCpltCallback	32	static
+../Core/Src/adxl345.c:226:19:adxl345_init	16	static
