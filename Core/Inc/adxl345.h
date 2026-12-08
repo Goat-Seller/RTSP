@@ -18,6 +18,7 @@ typedef struct {
 } ADXL345_Data;
 
 extern volatile uint8_t fifo_collecting;
+extern volatile uint8_t fft_full_flag;
 
 #define FFT_BUFFER_SIZE 512
 
@@ -25,7 +26,7 @@ extern float z_array_1_fft[FFT_BUFFER_SIZE];
 extern float z_array_2_fft[FFT_BUFFER_SIZE];
 extern float z_array_1_timeD[FFT_BUFFER_SIZE];
 extern float z_array_2_timeD[FFT_BUFFER_SIZE];
-extern uint8_t use_one;
+extern volatile uint8_t use_one;
 
 HAL_StatusTypeDef adxl345_init(void);
 

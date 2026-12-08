@@ -41,7 +41,7 @@ extern "C" {
 
 /* Exported constants --------------------------------------------------------*/
 /* USER CODE BEGIN EC */
-extern uint8_t fft_full_flag;
+extern volatile uint8_t fft_full_flag;
 /* USER CODE END EC */
 
 /* Exported macro ------------------------------------------------------------*/
