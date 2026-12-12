@@ -2,6 +2,21 @@
 % Tor pomiarowy: ADXL345 (3200 Hz, FULL_RES 3.9 mg/LSB) + STM32L476RG (RFFT 512 pkt, okno Hanna)
 clear; clc; close all;
 
+
+% 1. Dane urządzeń
+% Golarka elektryczna Tondeo E-com, zakres prędkości 5000-6600 RPM
+% (80-110 Hz)
+% RTSP
+% kwantyzacja = 0.0382 m/s^2 (3.9 mg/LSB)
+% fs = 3200Hz
+% N FFT = 512
+% rozdzielczość = 6,25 Hz
+
+% 2. Właściwości pomiaru
+% Cały pomiar ma ok 15s.
+% Sygnał zawiera rozruch oraz zatrzymanie dlatego trzeba odciąć piersze 5
+% oraz ostatnie 2-3 sekundy sygnału.
+
 %% ========================================================================
 %  KONFIGURACJA, SYNCHRONIZACJA STRUMIENI I IZOLACJA STANU USTALONEGO
 %  ========================================================================
