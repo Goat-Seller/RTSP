@@ -13,7 +13,10 @@ HANN_ENBW  = 0.375;         % Średni kwadrat okna Hanna: mean(w.^2) = 3/8 (do P
 
 % Dolna częstotliwość odcięcia przy całkowaniu do prędkości [Hz]
 % (pomija DC = 0 Hz oraz prążek 6.25 Hz, aby uniknąć wzmocnienia szumu 1/f)
-f_min      = 10;            
+f_min      = 10;   
+
+cut_start_s = 5.0;           % Czas do wycięcia z początku [s]
+cut_end_s   = 3.0;           % Czas do wycięcia z końca [s]
 
 %% 2. WCZYTANIE I PODZIAŁ freq_data NA RAMKI FFT
 S = load(filename, 'freq_data');
@@ -22,7 +25,7 @@ raw_fft = double(S.freq_data(:));
 if mod(numel(raw_fft), n_bins) ~= 0
     error('Długość freq_data (%d) nie jest wielokrotnością FFT_NBINS (%d).', numel(raw_fft), n_bins);
 end
-
+T_total  = n_frames * dt_frame;           % 14.72 s
 n_frames = numel(raw_fft) / n_bins;   % Dla meas1.mat: 23644 / 257 = 92 ramki
 dt_frame = N_fft / fs;                % Czas trwania jednej ramki = 0.16 s
 
@@ -30,9 +33,24 @@ dt_frame = N_fft / fs;                % Czas trwania jednej ramki = 0.16 s
 A_stm32_g = reshape(raw_fft, n_bins, n_frames);
 f = (0:n_bins-1)' * df;               % Wektor częstotliwości 0 : 6.25 : 1600 Hz
 t_frames = (0:n_frames-1) * dt_frame; % Oś czasu ramek [s]
+t_end     = t_frames + dt_frame;           % Koniec każdej ramki [s]
+
 
 % Zakres ramek do uśrednienia (domyślnie wszystkie; zmień np. na 15:85, jeśli pomijasz rozruch)
-frames_sel = 1:n_frames;
+frames_sel = (t_frames >= cut_start_s) & (t_end <= (T_total - cut_end_s));
+
+%% 2. WCZYTANIE freq_data I WYZNACZENIE MASKI CZASOWEJ RAMEK
+
+
+n_frames = numel(raw_fft) / n_bins;       % 92 ramki
+T_total  = n_frames * dt_frame;           % 14.72 s
+
+t_start   = (0:n_frames-1) * dt_frame;    % Początek każdej ramki [s]
+t_end     = t_start + dt_frame;           % Koniec każdej ramki [s]
+
+full_mask = true(1, n_frames);
+trim_mask = (t_start >= cut_start_s) & (t_end <= (T_total - cut_end_s));
+
 
 %% 3. PRZELICZENIE NA WIDMO PRZYSPIESZENIA [m/s^2] I PRĘDKOŚCI DRGAŃ [mm/s]
 % Amplituda sinusoidalna skorygowana o tłumienie okna Hanna (CG = 0.5)
